@@ -6,8 +6,8 @@ from .consts import *
 from .animations import *
 from . import audio
 
-DAM_MULTIPLIER = 2
-MINE_ODDS = [35, 50]
+DAM_MULTIPLIER = 100 # percentage of current hit points to use as max damage from mine
+MINE_ODDS = [50, 50] # [MIN, MAX] percentage of mines in the next line based on current hit points
 
 class Game(object):
     def __init__(
@@ -164,7 +164,7 @@ class Game(object):
             self.last_line = self.current_line
             self.current_line = self.next_line
             weighted_list = [] # EMPTY, MINES
-            mineperc = (self.hit_points / (MINE_ODDS[1] - MINE_ODDS[0])) + MINE_ODDS[0]
+            mineperc = (self.hit_points / 100) * (MINE_ODDS[1] - MINE_ODDS[0]) + MINE_ODDS[0]
             weighted_list.extend([MINES] * int(mineperc))
             weighted_list.extend([EMPTY] * (100 - int(mineperc)))
             self.next_line = [        
